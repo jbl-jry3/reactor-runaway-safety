@@ -3,7 +3,7 @@ on:
   push:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,11 +13,3 @@ jobs:
       - uses: matlab-actions/run-command@v3
         with:
           command: assertSuccess(runtests); reactor_safety
-      # First run only: save the MATLAB graphs and results in the repo
-      - if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A figures
-          git commit -m "Add graphs from MATLAB"
-          git push
