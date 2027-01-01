@@ -30,7 +30,7 @@ xlim([55 80])
 ylabel('Peak reactor temperature (°C)')
 title('One degree of coolant separates safe from runaway')
 grid on
-drawnow    % finish the layout before saving
+pause(3)    % let MATLAB finish the layout before saving
 exportgraphics(fig, 'figures/peak_temperature.png', 'Resolution', 200)
 
 %% 2. What the reactor does on each side of the limit
@@ -46,9 +46,9 @@ ylim([50 200])
 xlabel('Time (hours)')
 ylabel('Reactor temperature (°C)')
 title('Reactor temperature with the cooling working')
-legend('Location', 'east')
+legend('Location', 'northeast')
 grid on
-drawnow    % finish the layout before saving
+pause(3)    % let MATLAB finish the layout before saving
 exportgraphics(fig, 'figures/temperature_profiles.png', 'Resolution', 200)
 
 %% 3. Cooling failure after 1 hour
@@ -73,5 +73,5 @@ ylabel('Reactor temperature (°C)')
 title('Cooler coolant gives operators longer to react')
 legend('Location', 'southeast')
 grid on
-drawnow    % finish the layout before saving
+pause(3)    % let MATLAB finish the layout before saving
 exportgraphics(fig, 'figures/cooling_failure.png', 'Resolution', 200)

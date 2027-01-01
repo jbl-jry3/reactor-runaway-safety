@@ -12,12 +12,12 @@ jobs:
       - uses: matlab-actions/setup-matlab@v3
       - uses: matlab-actions/run-command@v3
         with:
-          command: diary('results.txt'); disp(version); assertSuccess(runtests); reactor_safety; diary off
+          command: assertSuccess(runtests); reactor_safety
       # First run only: save the MATLAB graphs and results in the repo
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A figures results.txt
-          git commit -m "Add graphs and results from MATLAB"
+          git add -A figures
+          git commit -m "Add graphs from MATLAB"
           git push
