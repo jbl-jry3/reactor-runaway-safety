@@ -15,3 +15,20 @@ Coolant  Peak, normal  90% converted  Peak, failure  Time to limit
   60 °C       65.0 °C        22.1 h       212.4 °C       41.0 min
   65 °C       74.7 °C        12.9 h       205.8 °C       21.7 min
   70 °C      116.7 °C         1.2 h       169.8 °C        2.0 min
+26.2.0.3491903 (R2026b) Update 4
+Running test_reactor
+.....
+Done test_reactor
+__________
+
+Hottest safe coolant: 70 °C (peak 116.7 °C)
+One degree hotter raises the peak by 39.6 °C
+
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and
+performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB
+System Requirements</a>.] 
+Coolant  Peak, normal  90% converted  Peak, failure  Time to limit
+  60 °C       65.0 °C        22.1 h       212.4 °C       41.0 min
+  65 °C       74.7 °C        12.9 h       205.8 °C       21.7 min
+  70 °C      116.7 °C         1.2 h       169.8 °C        2.0 min
