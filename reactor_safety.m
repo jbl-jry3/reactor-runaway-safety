@@ -22,7 +22,7 @@ jump = peaks(coolant == max_safe + 1) - peaks(coolant == max_safe);
 fprintf('Hottest safe coolant: %d °C (peak %.1f °C)\n', max_safe, peaks(coolant == max_safe))
 fprintf('One degree hotter raises the peak by %.1f °C\n\n', jump)
 
-fig = figure;
+figs(1) = figure;
 plot(coolant, peaks, '-o', 'LineWidth', 1.5)
 yline(limit, 'r--', 'Safety limit', 'LabelHorizontalAlignment', 'left')
 xlabel('Coolant temperature (°C)')
@@ -30,11 +30,9 @@ xlim([55 80])
 ylabel('Peak reactor temperature (°C)')
 title('One degree of coolant separates safe from runaway')
 grid on
-pause(3)    % let MATLAB finish the layout before saving
-exportgraphics(fig, 'figures/peak_temperature.png', 'Resolution', 200)
 
 %% 2. What the reactor does on each side of the limit
-fig = figure;
+figs(2) = figure;
 hold on
 for Tc = [65 max_safe max_safe+1]
     [t, T] = simulate_reactor(Tc, UA, Inf);
@@ -48,11 +46,9 @@ ylabel('Reactor temperature (°C)')
 title('Reactor temperature with the cooling working')
 legend('Location', 'northeast')
 grid on
-pause(3)    % let MATLAB finish the layout before saving
-exportgraphics(fig, 'figures/temperature_profiles.png', 'Resolution', 200)
 
 %% 3. Cooling failure after 1 hour
-fig = figure;
+figs(3) = figure;
 hold on
 fprintf('Coolant  Peak, normal  90%% converted  Peak, failure  Time to limit\n')
 for Tc = [60 65 70]
@@ -73,5 +69,11 @@ ylabel('Reactor temperature (°C)')
 title('Cooler coolant gives operators longer to react')
 legend('Location', 'southeast')
 grid on
-pause(3)    % let MATLAB finish the layout before saving
-exportgraphics(fig, 'figures/cooling_failure.png', 'Resolution', 200)
+
+%% Save the graphs
+drawnow
+pause(5)    % let MATLAB finish the layouts before saving
+names = ["peak_temperature" "temperature_profiles" "cooling_failure"];
+for i = 1:3
+    exportgraphics(figs(i), "figures/" + names(i) + ".png", 'Resolution', 200)
+end
